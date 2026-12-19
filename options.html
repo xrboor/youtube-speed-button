@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Speed Button</title>
+<link rel="stylesheet" href="options.css" />
+<script src="theme.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <img src="icons/icon128.png" alt="" width="40" height="40" />
+      <h1>Speed Button</h1>
+      <button id="prefs-btn" type="button" class="chip-btn">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        <span data-i18n="settingsHeading">Settings</span>
+      </button>
+    </header>
+
+    <!-- YouTubeの操作バーの見本。本物と同じように押せる -->
+    <div id="preview" class="preview">
+      <span class="preview-badge" data-i18n="previewLabel">Preview</span>
+      <div class="preview-chrome">
+      <div class="preview-progress" aria-hidden="true"><span></span></div>
+      <div class="preview-row">
+      <div id="preview-bar" class="preview-bar">
+        <div id="preview-speeds" class="preview-speeds"></div>
+        <svg class="preview-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1z"/></svg>
+        <svg class="preview-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </div>
+      </div>
+      </div>
+    </div>
+
+    <section class="group">
+      <div class="card">
+        <!-- 列の見出し（速度／バーに表示／削除）。それぞれの列の真上に置く -->
+        <div class="card-head">
+          <div class="order">
+            <button id="order-btn" type="button" class="order-btn" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="orderAria">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M5 12.5v-9M2.5 6 5 3.5 7.5 6M11 3.5v9M8.5 10l2.5 2.5L13.5 10" /></svg>
+            </button>
+            <div id="order-menu" class="order-menu" role="menu" hidden>
+              <button type="button" role="menuitemradio" data-order="asc" data-i18n="orderAsc">Ascending</button>
+              <button type="button" role="menuitemradio" data-order="desc" data-i18n="orderDesc">Descending</button>
+              <button type="button" role="menuitemradio" data-order="custom" data-i18n="orderCustom">Custom</button>
+            </div>
+          </div>
+          <span class="col-speed" data-i18n="speedsHeading">Speeds</span>
+          <span class="col-pin" data-i18n="pinnedColumn">On player</span>
+          <span class="col-remove" data-i18n="removeColumn">Remove</span>
+        </div>
+        <ul id="speed-list" class="list"></ul>
+      </div>
+      <form id="add-form" class="add" autocomplete="off" novalidate>
+        <label class="add-field">
+          <input id="add-input" type="text" inputmode="decimal" maxlength="6" data-i18n-placeholder="addPlaceholder" />
+          <span id="add-measure" class="add-measure" aria-hidden="true"></span>
+          <span id="add-suffix" class="add-suffix" aria-hidden="true" hidden>x</span>
+        </label>
+        <button id="add-btn" type="submit" data-i18n="add" disabled>Add</button>
+      </form>
+    </section>
+
+    <section class="group">
+      <div class="group-head">
+        <h2 data-i18n="startHeading">New videos start at</h2>
+      </div>
+      <div class="segmented" role="radiogroup">
+        <button type="button" role="radio" data-persist="true" data-i18n="startKeep">Last speed</button>
+        <button type="button" role="radio" data-persist="false" data-i18n="startReset">1.0x</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 設定（言語・テーマ・初期化）。歯車で開く -->
+  <dialog id="prefs" class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="settingsHeading">Settings</h2>
+      <button type="button" class="icon-btn" data-close data-i18n-aria="closeAria">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+    </div>
+
+    <section class="group">
+      <div class="group-head">
+        <h2 data-i18n="languageHeading">Language</h2>
+      </div>
+      <div class="segmented" role="radiogroup">
+        <button type="button" role="radio" data-lang="auto" data-i18n="langAuto">Auto</button>
+        <button type="button" role="radio" data-lang="ja" lang="ja">日本語</button>
+        <button type="button" role="radio" data-lang="en" lang="en">English</button>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group-head">
+        <h2 data-i18n="themeHeading">Theme</h2>
+      </div>
+      <div class="segmented" role="radiogroup">
+        <button type="button" role="radio" data-theme-choice="system" data-i18n="themeSystem">Auto</button>
+        <button type="button" role="radio" data-theme-choice="light" data-i18n="themeLight">Light</button>
+        <button type="button" role="radio" data-theme-choice="dark" data-i18n="themeDark">Dark</button>
+      </div>
+    </section>
+
+    <div class="sheet-foot">
+      <button id="reset-btn" type="button" class="text-btn" data-i18n="resetDefaults">Reset to defaults</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm" class="sheet confirm">
+    <h2 data-i18n="resetQuestion">Reset to defaults?</h2>
+    <div class="confirm-actions">
+      <button type="button" class="text-btn" data-close data-i18n="cancel">Cancel</button>
+      <button id="reset-ok" type="button" class="fill-btn" data-i18n="resetAction">Reset</button>
+    </div>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

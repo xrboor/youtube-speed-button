@@ -1,0 +1,923 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --sunken: #ededea;
+  --text: #1c1c1b;
+  --dim: #78786f;
+  --on: #1c1c1b;       /* 選択中（プレイヤーの白いピルを、明るい画面では墨色で） */
+  --on-text: #ffffff;
+  --hover: rgba(0, 0, 0, 0.05);
+  --focus: rgba(28, 28, 27, 0.35);
+  --track: #dddcd6;
+  --knob: #ffffff;
+  --raised: #ffffff;  /* 浮いたメニューの面 */
+  --line: rgba(0, 0, 0, 0.12);
+}
+
+/* テーマ：設定の「自動」はOSに合わせ、「ライト」「ダーク」は固定する */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --sunken: #2a2a2a;
+    --text: #f1f1f1;
+    --dim: #9a9a9a;
+    --on: #f1f1f1;
+    --on-text: #121212;
+    --hover: rgba(255, 255, 255, 0.06);
+    --focus: rgba(255, 255, 255, 0.45);
+    --track: #3a3a3a;
+    --knob: #9a9a9a;
+  --raised: #2e2e2e;
+  --line: rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --sunken: #2a2a2a;
+  --text: #f1f1f1;
+  --dim: #9a9a9a;
+  --on: #f1f1f1;
+  --on-text: #121212;
+  --hover: rgba(255, 255, 255, 0.06);
+  --focus: rgba(255, 255, 255, 0.45);
+  --track: #3a3a3a;
+  --knob: #9a9a9a;
+  --raised: #2e2e2e;
+  --line: rgba(255, 255, 255, 0.14);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 文言の読み込みが済むまで隠す（theme.js が付け、options.js が外す） */
+.booting body {
+  visibility: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.head img {
+  border-radius: 7px;
+}
+
+.head h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+}
+
+/* ---------- プレビュー（YouTubeの操作バーを模したもの） ---------- */
+
+.preview {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: 0 12px 10px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  border-radius: 16px;
+  /* 動画の一場面。写真は images/preview.jpg（Peter Lewis「Foggy island」、CC0） */
+  background:
+    linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.55) 100%),
+    url('images/preview.jpg') center 40% / cover no-repeat,
+    #c9d8e8;
+  box-shadow: inset 0 0 0 1px var(--line);
+  user-select: none;
+}
+
+.preview-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 550;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.preview-chrome {
+  width: 100%;
+}
+
+/* 再生位置の線 */
+.preview-progress {
+  height: 3px;
+  margin: 0 2px 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.preview-progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: 2px;
+  background: #f03;
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 40px;
+  padding: 0 6px 0 4px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.preview-speeds {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.preview-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 28px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #fff;
+  font: 500 13px/1 Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.9;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.preview-chip:hover {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+
+.preview-chip:active {
+  transform: scale(0.94);
+}
+
+.preview-chip:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.preview-chip.on {
+  background: #fff;
+  color: #0f0f0f;
+  opacity: 1;
+}
+
+.preview-chip.more {
+  min-width: 32px;
+  padding: 0 6px;
+}
+
+.preview-chip.more.on {
+  padding: 0 7px;
+}
+
+.preview-chip svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preview-icon {
+  width: 22px;
+  height: 22px;
+  margin: 0 10px;
+  fill: #fff;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+/* 見本のメニュー（プレイヤーのものと同じ質感） */
+.preview-menu {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+  padding: 8px 0;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: rgba(28, 28, 28, 0.9);
+  backdrop-filter: blur(16px);
+  animation: menu-in 0.12s ease-out;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.preview-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 20px 0 14px;
+  border: 0;
+  background: transparent;
+  color: #eee;
+  font: 500 14px/1 Roboto, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  flex-shrink: 0;
+}
+
+.preview-item::before {
+  content: '';
+  width: 14px;
+  height: 8px;
+  margin-top: -4px;
+  border-left: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+
+.preview-item:hover,
+.preview-item:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.preview-item[aria-checked='true'] {
+  color: #fff;
+}
+
+.preview-item[aria-checked='true']::before {
+  border-color: #fff;
+}
+
+/* ---------- グループ ---------- */
+
+.group {
+  margin-bottom: 32px;
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px 0 16px;
+  margin-bottom: 8px;
+}
+
+.group-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dim);
+}
+
+/* ---------- 速度の一覧 ---------- */
+
+.card {
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* 列の見出し。カードの中、それぞれの列の真上に小さく */
+.card-head {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding-top: 4px;
+  font-size: 11.5px;
+  color: var(--dim);
+}
+
+.col-speed {
+  flex: 1;
+}
+
+.col-pin {
+  width: 80px;
+  margin-left: auto;
+  margin-right: -6px; /* 右の列を広げた分を戻し、トグルの真上にそろえる */
+  text-align: center;
+}
+
+.col-remove {
+  width: 52px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 並び順（⇅）。つまみの列の真上に置き、押すと昇順・降順・カスタムを選べる */
+.order {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 32px;
+}
+
+.order-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--dim);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.order-btn:hover,
+.order-btn[aria-expanded='true'] {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.order-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.order-menu {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 148px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--hover);
+  animation: menu-in 0.12s ease-out;
+}
+
+.order-menu[hidden] {
+  display: none;
+}
+
+.order-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 14px;
+  color: var(--text);
+  text-align: left;
+}
+
+.order-menu button:hover {
+  background: var(--hover);
+}
+
+.order-menu button:disabled {
+  color: var(--dim);
+  opacity: 0.5;
+  cursor: default;
+  background: none;
+}
+
+/* チェック印（選ばれている並び順） */
+.order-menu button::before {
+  content: '';
+  width: 10px;
+  height: 5px;
+  margin: -3px 2px 0;
+  border-left: 1.8px solid transparent;
+  border-bottom: 1.8px solid transparent;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+
+.order-menu button[aria-checked='true']::before {
+  border-color: currentColor;
+}
+
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-left: 0;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+
+.row:hover {
+  background: var(--hover);
+}
+
+.row.flash {
+  animation: flash 0.9s ease;
+}
+
+@keyframes flash {
+  0%,
+  40% {
+    background: var(--sunken);
+  }
+}
+
+.row-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.row-speed {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 並べ替えのつまみ */
+.grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--dim);
+  opacity: 0.35;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.row:hover .grip,
+.grip:focus-visible {
+  opacity: 1;
+}
+
+.grip svg {
+  width: 10px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.row.dragging {
+  z-index: 1;
+  background: var(--sunken);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+.row.dragging .grip {
+  cursor: grabbing;
+  opacity: 1;
+}
+
+/* トグル */
+.switch {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin: 0 20px;
+  border-radius: 12px;
+  background: var(--track);
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--knob);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.row-main[aria-checked='true'] .switch {
+  background: var(--on);
+}
+
+.row-main[aria-checked='true'] .switch::after {
+  transform: translateX(16px);
+  background: var(--on-text);
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 6px; /* 見出し「削除／Remove」が収まる幅を右に取る */
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--dim);
+  opacity: 0.45;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.row:hover .remove,
+.remove:focus-visible {
+  opacity: 1;
+}
+
+.remove:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.remove:disabled {
+  visibility: hidden;
+}
+
+.remove svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* 追加 */
+.add {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.add-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.add-measure {
+  position: absolute;
+  visibility: hidden;
+  white-space: pre;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.add-suffix {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.add-suffix[hidden] {
+  display: none;
+}
+
+.add input {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: box-shadow 0.15s ease;
+}
+
+.add input:focus {
+  box-shadow: inset 0 0 0 1.5px var(--focus);
+}
+
+.add input::placeholder {
+  color: var(--dim);
+}
+
+.add input.invalid {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.add button {
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--on);
+  color: var(--on-text);
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.add button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ---------- 新しい動画の速度 ---------- */
+
+.segmented {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.segmented button {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.segmented button:hover {
+  color: var(--text);
+}
+
+.segmented button[aria-checked='true'] {
+  background: var(--on);
+  color: var(--on-text);
+}
+
+/* ---------- 歯車・設定シート・確認 ---------- */
+
+/* 右上の「設定」。アイコン＋短い語で、目立たせすぎない */
+.chip-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 17px;
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line); /* 細い線で囲み、押せるものだと分かるように */
+  color: var(--dim);
+  font-size: 13px;
+  font-weight: 550;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chip-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.chip-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--dim);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.icon-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.icon-btn svg[fill='none'] {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sheet {
+  width: min(400px, calc(100% - 32px));
+  padding: 16px 16px 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -4px 16px 0;
+  padding-left: 4px;
+}
+
+.sheet-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.sheet .group {
+  margin-bottom: 24px;
+}
+
+.sheet .segmented {
+  background: var(--sunken);
+}
+
+.sheet .group-head {
+  padding-left: 4px;
+}
+
+.sheet-foot {
+  display: flex;
+  justify-content: center;
+}
+
+.confirm {
+  width: min(320px, calc(100% - 32px));
+  padding: 24px 20px 16px;
+}
+
+.confirm h2 {
+  margin: 0 0 24px 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.text-btn {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+.text-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.fill-btn {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--on);
+  color: var(--on-text);
+  font-size: 14px;
+  font-weight: 600;
+}

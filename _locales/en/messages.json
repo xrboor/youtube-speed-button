@@ -1,0 +1,116 @@
+{
+  "extName": {
+    "message": "Speed Button for YouTube"
+  },
+  "extDescription": {
+    "message": "Change YouTube playback speed in one click. Pin your favorite speeds right on the player controls."
+  },
+  "actionTitle": {
+    "message": "Settings"
+  },
+  "speedAria": {
+    "message": "Playback speed $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "moreAria": {
+    "message": "More speeds"
+  },
+  "optionsTitle": {
+    "message": "Speed Button Settings"
+  },
+  "speedsHeading": {
+    "message": "Speeds"
+  },
+  "pinnedColumn": {
+    "message": "On player"
+  },
+  "addPlaceholder": {
+    "message": "Add a speed"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "removeAria": {
+    "message": "Remove $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "startHeading": {
+    "message": "New videos start at"
+  },
+  "startKeep": {
+    "message": "Last speed"
+  },
+  "startReset": {
+    "message": "1.0x"
+  },
+  "resetDefaults": {
+    "message": "Reset to defaults"
+  },
+  "dragAria": {
+    "message": "Reorder $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "themeHeading": {
+    "message": "Theme"
+  },
+  "themeSystem": {
+    "message": "Auto"
+  },
+  "themeLight": {
+    "message": "Light"
+  },
+  "themeDark": {
+    "message": "Dark"
+  },
+  "settingsHeading": {
+    "message": "Settings"
+  },
+  "closeAria": {
+    "message": "Close"
+  },
+  "languageHeading": {
+    "message": "Language"
+  },
+  "langAuto": {
+    "message": "Auto"
+  },
+  "resetQuestion": {
+    "message": "Reset to defaults?"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "resetAction": {
+    "message": "Reset"
+  },
+  "removeColumn": {
+    "message": "Remove"
+  },
+  "orderAria": {
+    "message": "Order"
+  },
+  "orderAsc": {
+    "message": "Ascending"
+  },
+  "orderDesc": {
+    "message": "Descending"
+  },
+  "orderCustom": {
+    "message": "Custom"
+  },
+  "previewLabel": {
+    "message": "Preview"
+  }
+}

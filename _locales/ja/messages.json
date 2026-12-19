@@ -1,0 +1,116 @@
+{
+  "extName": {
+    "message": "Speed Button for YouTube"
+  },
+  "extDescription": {
+    "message": "YouTubeの再生速度をワンクリックで。よく使う速度をコントロールバーに並べられます。"
+  },
+  "actionTitle": {
+    "message": "設定"
+  },
+  "speedAria": {
+    "message": "再生速度 $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "moreAria": {
+    "message": "ほかの再生速度"
+  },
+  "optionsTitle": {
+    "message": "Speed Button の設定"
+  },
+  "speedsHeading": {
+    "message": "速度"
+  },
+  "pinnedColumn": {
+    "message": "バーに表示"
+  },
+  "addPlaceholder": {
+    "message": "速度を追加"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "removeAria": {
+    "message": "$1 を削除",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "startHeading": {
+    "message": "新しい動画の速度"
+  },
+  "startKeep": {
+    "message": "前回の速度"
+  },
+  "startReset": {
+    "message": "1.0x"
+  },
+  "resetDefaults": {
+    "message": "初期設定に戻す"
+  },
+  "dragAria": {
+    "message": "$1 を並べ替え",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "themeHeading": {
+    "message": "テーマ"
+  },
+  "themeSystem": {
+    "message": "自動"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "settingsHeading": {
+    "message": "設定"
+  },
+  "closeAria": {
+    "message": "閉じる"
+  },
+  "languageHeading": {
+    "message": "言語"
+  },
+  "langAuto": {
+    "message": "自動"
+  },
+  "resetQuestion": {
+    "message": "初期設定に戻しますか？"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "resetAction": {
+    "message": "戻す"
+  },
+  "removeColumn": {
+    "message": "削除"
+  },
+  "orderAria": {
+    "message": "並び順"
+  },
+  "orderAsc": {
+    "message": "昇順"
+  },
+  "orderDesc": {
+    "message": "降順"
+  },
+  "orderCustom": {
+    "message": "カスタム"
+  },
+  "previewLabel": {
+    "message": "プレビュー"
+  }
+}
