@@ -168,13 +168,13 @@
   }
 
   // 行の位置が変わるときに、元の位置からすべらせる
+  // 並び順の切り替えでは行が描き直されるので、要素ではなく速度で前後を対応させる
   function animateRows(mutate) {
-    const rows = [...listEl.children];
-    const before = new Map(rows.map((r) => [r, r.getBoundingClientRect().top]));
+    const before = new Map([...listEl.children].map((r) => [r.dataset.speed, r.getBoundingClientRect().top]));
     mutate();
-    rows.forEach((r) => {
-      if (r.classList.contains('dragging')) return;
-      const dy = before.get(r) - r.getBoundingClientRect().top;
+    [...listEl.children].forEach((r) => {
+      if (r.classList.contains('dragging') || !before.has(r.dataset.speed)) return;
+      const dy = before.get(r.dataset.speed) - r.getBoundingClientRect().top;
       if (!dy) return;
       r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], {
         duration: 160,
@@ -322,14 +322,7 @@
   }
 
   function renderTheme() {
-    langButtons.forEach((b) => {
-    b.addEventListener('click', () => {
-      state.lang = b.dataset.lang;
-      commit();
-    });
-  });
-
-  themeButtons.forEach((b) => {
+    themeButtons.forEach((b) => {
       b.setAttribute('aria-checked', String(b.dataset.themeChoice === state.theme));
     });
     const root = document.documentElement;
@@ -404,6 +397,13 @@
   themeButtons.forEach((b) => {
     b.addEventListener('click', () => {
       state.theme = b.dataset.themeChoice;
+      commit();
+    });
+  });
+
+  langButtons.forEach((b) => {
+    b.addEventListener('click', () => {
+      state.lang = b.dataset.lang;
       commit();
     });
   });
