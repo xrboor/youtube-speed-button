@@ -159,5 +159,10 @@ function msg(key, subs) {
     const list = subs === undefined ? [] : [].concat(subs);
     return entry.message.replace(/\$(\d)/g, (_, n) => (list[n - 1] !== undefined ? String(list[n - 1]) : ''));
   }
-  return chrome.i18n.getMessage(key, subs) || key;
+  // 拡張機能の更新・再読み込みの後、開いたままのタブに残った古いコードからは chrome.* が使えない
+  try {
+    return chrome.i18n.getMessage(key, subs) || key;
+  } catch (e) {
+    return '';
+  }
 }
